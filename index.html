@@ -36,6 +36,11 @@
 
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:24px}.heroaside{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.nav{gap:16px}.statgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.shell{padding:0 16px}.topbar{height:66px}.nav{display:none}.brand{font-size:13px}.connection{font-size:8px;padding:8px}.hero{padding:44px 0 30px}h1{letter-spacing:-3px}.intro{font-size:12px}.statgrid{gap:8px;margin-bottom:40px}.stat{padding:14px;min-height:96px}.statvalue{font-size:18px}.sectionhead{align-items:flex-start;flex-direction:column}.toolbar{align-items:stretch}.searchwrap{min-width:100%}.select,.filterbtn{flex:1}.split{grid-template-columns:1fr}.footer{align-items:flex-start;flex-direction:column}.detailgrid{grid-template-columns:1fr 1fr}.modalbox{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Demo portfolio */
+.portfolio-card{margin:28px 0 18px;padding:24px;border:1px solid #9ce7c433;border-radius:16px;background:linear-gradient(130deg,#141f20,#10151c 70%);box-shadow:0 18px 55px #0003}
+.portfolio-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.portfolio-title{font-size:17px;font-weight:800;letter-spacing:-.4px}.demo-pill{font:800 9px var(--mono);letter-spacing:1px;color:var(--gold);border:1px solid #d8bd8355;border-radius:30px;padding:7px 10px}
+.portfolio-total-label{font-size:10px;color:var(--muted);letter-spacing:1.4px;font-weight:800}.portfolio-total{font:700 clamp(29px,5vw,42px) var(--mono);letter-spacing:-1.7px;margin:7px 0 18px;color:#f2f4f7;transition:color .25s}.portfolio-total.growing{color:var(--mint);text-shadow:0 0 25px #9ce7c455}.portfolio-asset{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-top:1px solid var(--line);font-size:12px}.portfolio-asset-name{display:flex;align-items:center;gap:10px}.portfolio-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#1b2923;color:var(--mint);font:800 10px var(--mono)}.portfolio-asset small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.portfolio-asset-value{font:12px var(--mono);text-align:right}.portfolio-note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:12px}
 </style>
 </head>
 <body>
@@ -61,7 +66,8 @@
 <div class="tablewrap"><table class="table"><thead><tr><th>Token / symbol</th><th>Price USD</th><th>24h</th><th>Market cap</th><th>Volume 24h</th><th>Liquidity</th><th>Market</th></tr></thead><tbody id="marketRows"><tr><td class="empty" colspan="7">Loading market data…</td></tr></tbody></table></div>
 <div class="tablefoot"><span id="resultCount">Waiting for market data</span><span id="updatedNote">Auto-refresh · 60 seconds</span></div>
 </section>
-<section class="section d13panel" id="portfolio">
+<section class="portfolio-card" id="myPortfolio" aria-label="Demo portfolio"><div class="portfolio-top"><div><div class="eyebrow">PERSONAL ACCOUNT</div><div class="portfolio-title">My portfolio</div></div><span class="demo-pill">SIMULATED BALANCE</span></div><div class="portfolio-total-label">TOTAL PORTFOLIO VALUE</div><div class="portfolio-total" id="portfolioTotal">$1,200,000.00</div><div class="portfolio-asset"><div class="portfolio-asset-name"><span class="portfolio-dot">USD</span><div><b>Cash balance</b><small>Demo starting balance</small></div></div><div class="portfolio-asset-value">$1,200,000.00</div></div><div class="portfolio-asset"><div class="portfolio-asset-name"><span class="portfolio-dot">D13</span><div><b>D-13</b><small id="portfolioD13Status">Not purchased</small></div></div><div class="portfolio-asset-value" id="portfolioD13Value">$0.00</div></div><p class="portfolio-note">This is a fictional demo portfolio. The balance is not real money, and the BUY button does not execute a trade or connect to a wallet.</p></section>
+<section class="section d13panel" id="d13-event">
 <div><div class="d13tag"><span class="d13coin">D13</span> ONE-TIME PORTFOLIO EVENT</div><h2 class="d13heading">D-13 memecoin</h2><p class="d13copy">Click once to trigger the D-13 portfolio animation. Watch a simulated profit amount count up, followed by a brief celebration.</p><div id="d13Result" class="d13result hidden" aria-live="polite"><strong id="d13ResultAmount">+$0.00</strong><span id="d13ResultText">D-13 event completed.</span></div></div>
 <div class="d13right"><div class="d13balance"><small>D-13 PORTFOLIO GAIN</small><strong id="d13Balance">$0.00</strong></div><button class="btn primary d13trigger" id="d13Trigger" type="button">BUY ↗</button></div>
 </section>
@@ -135,7 +141,9 @@ $('searchInput').addEventListener('input',renderMarkets);$('sortSelect').addEven
 const D13_GAIN=1313.13;
 let d13Done=false;
 try{d13Done=localStorage.getItem('moonboard-d13-event-v1')==='done'}catch(e){}
+function setPortfolioTotal(value,active=false){const el=$('portfolioTotal');el.textContent=money(value);el.classList.toggle('growing',active)}
 function showD13Completed(){
+ setPortfolioTotal(1200000+D13_GAIN);$('portfolioD13Value').textContent=money(D13_GAIN);$('portfolioD13Status').textContent='Purchased · demo';
  $('d13Balance').textContent='+'+D13_GAIN.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  $('d13ResultAmount').textContent='+'+D13_GAIN.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  $('d13ResultText').textContent='D-13 one-time event completed.';
@@ -158,12 +166,12 @@ function startD13(){
  $('d13Result').classList.remove('hidden');$('d13ResultText').textContent='D-13 purchase animation in progress…';
  const balance=$('d13Balance');balance.classList.add('d13pulse');
  const start=performance.now(),duration=2400;
- function tick(now){const progress=Math.min(1,(now-start)/duration);const eased=1-Math.pow(1-progress,3);const value=D13_GAIN*eased;balance.textContent='+'+value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});$('d13ResultAmount').textContent='+'+value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(progress<1){requestAnimationFrame(tick)}else{showD13Completed();balance.classList.remove('d13pulse');launchD13Confetti();notify('D-13 one-time purchase animation completed')}}
+ function tick(now){const progress=Math.min(1,(now-start)/duration);const eased=1-Math.pow(1-progress,3);const value=D13_GAIN*eased;setPortfolioTotal(1200000+value,true);$('portfolioD13Value').textContent=money(value);$('portfolioD13Status').textContent='Purchase animation in progress';balance.textContent='+'+value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});$('d13ResultAmount').textContent='+'+value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(progress<1){requestAnimationFrame(tick)}else{showD13Completed();balance.classList.remove('d13pulse');launchD13Confetti();notify('D-13 one-time purchase animation completed')}}
  requestAnimationFrame(tick);
 }
 $('d13Trigger').addEventListener('click',startD13);
 $('languageBtn').addEventListener('click',()=>{document.documentElement.lang='en';$('languageBtn').textContent='ENGLISH ✓';notify('English selected');});
-if(d13Done)showD13Completed();
+if(d13Done)showD13Completed();else setPortfolioTotal(1200000);
 
 loadMarkets();refreshTimer=setInterval(loadMarkets,60000);
 </script>
