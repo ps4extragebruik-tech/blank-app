@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moonboard — Memecoin Market</title>
-<meta name="description" content="Ontdek trending memecoins op Moonboard. Interactieve demo-markt met gesimuleerde data.">
+<meta name="description" content="Ontdek trending memecoins op Moonboard.">
 <style>
 :root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252c40;--muted:#8d97ad;--text:#f4f6fb;--green:#57e6a1;--purple:#9b8cff;--yellow:#f6cf67}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#28214e 0,transparent 35%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 24px}
@@ -19,14 +19,14 @@ header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:ce
 <header><div class="wrap nav"><a class="brand" href="#"><span class="logo">M</span>moonboard</a><nav class="links"><a href="#markets">Markets</a><a href="#trending">Trending</a><a href="#help" id="helpLink">Help</a></nav><a class="wallet" href="#markets">Explore coins ↗</a></div></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">The memecoin universe</div><h1>Find the next<br><span>moonshot.</span></h1><p>Volg de coins waar de community over praat. Ontdek trending tokens, vergelijk momentum en verken de markt.</p><div class="hero-actions"><a class="primary" href="#markets">Explore market ↗</a><a class="secondary" href="#trending">View trending</a></div></div>
-<article class="feature" id="trending"><div class="feature-top"><div class="coinmark">D13</div><span class="tag">✦ DEMO SPOTLIGHT</span></div><h2>D-13 <span class="muted" style="font-size:13px;font-weight:500">/ D13</span></h2><div class="muted" style="font-size:12px">Community spotlight · Simulated asset</div><div class="price">$0.0842</div><div class="up">▲ 24.8% <span class="muted" style="font-weight:500">in 24h · simulated</span></div>
+<article class="feature" id="trending"><div class="feature-top"><div class="coinmark">D13</div><span class="tag">✦ COMMUNITY PICK</span></div><h2>D-13 <span class="muted" style="font-size:13px;font-weight:500">/ D13</span></h2><div class="muted" style="font-size:12px">Community spotlight</div><div class="price">$0.0842</div><div class="up">▲ 24.8% <span class="muted" style="font-weight:500">in 24h</span></div>
 <svg class="spark" viewBox="0 0 500 110" preserveAspectRatio="none" aria-label="Illustratieve koersgrafiek"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9b8cff" stop-opacity=".35"/><stop offset="1" stop-color="#9b8cff" stop-opacity="0"/></linearGradient></defs><path d="M0 85 C30 80 38 94 70 72 S110 78 135 55 S175 67 205 44 S250 60 280 32 S325 49 350 22 S390 43 420 15 S465 28 500 7 L500 110 L0 110Z" fill="url(#g)"/><path d="M0 85 C30 80 38 94 70 72 S110 78 135 55 S175 67 205 44 S250 60 280 32 S325 49 350 22 S390 43 420 15 S465 28 500 7" fill="none" stroke="#a99aff" stroke-width="3"/></svg>
 <div class="stats"><div class="stat"><small>Market cap</small><b>$8.42M*</b></div><div class="stat"><small>Volume 24h</small><b>$1.26M*</b></div><div class="stat"><small>Community score</small><b>98/100*</b></div></div><button class="primary" id="buyD13" style="width:100%;margin-top:16px">Buy D-13 · Simulate ↗</button></article></section>
 
 <section id="markets"><div class="section-head"><div><h2>Market overview</h2><p>Ontdek populaire tokens in één overzicht.</p></div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="trending">Trending</button><button class="filter" data-filter="gainers">Top gainers</button></div></div>
 <div class="toolbar"><input class="search" id="search" placeholder="Search coins or tickers..." aria-label="Zoek coins"></div>
 <div class="tablebox"><table class="table"><thead><tr><th>Asset</th><th>Price</th><th>24h</th><th>Market cap*</th><th>Volume*</th><th>Score*</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<footer class="footer" id="help"><div>© 2026 Moonboard · Built for the meme economy.</div><a href="#help" id="footerHelp">Help · Over deze demo</a></footer>
+<footer class="footer" id="help"><div>© 2026 Moonboard · Built for the meme economy.</div><a href="#help" id="footerHelp">Help</a></footer>
 </main>
 <div id="tradeModal" style="display:none;position:fixed;inset:0;background:#05060bdc;z-index:20;align-items:center;justify-content:center;padding:20px">
  <section style="max-width:440px;width:100%;background:#151a29;border:1px solid #393354;border-radius:20px;padding:24px;box-shadow:0 25px 90px #000b">
@@ -40,7 +40,7 @@ header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:ce
 </div>
 <div id="helpModal" style="display:none;position:fixed;inset:0;background:#05060bdc;z-index:21;align-items:center;justify-content:center;padding:20px">
  <section style="max-width:520px;width:100%;background:#151a29;border:1px solid #393354;border-radius:20px;padding:24px">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Help & demo-informatie</h2><button id="closeHelp" class="secondary">✕</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Help</h2><button id="closeHelp" class="secondary">✕</button></div>
   <p style="line-height:1.7;color:#c5cada">Moonboard is een fictieve demonstratieomgeving. D-13 is geen echte of verhandelbare memecoin. Alle koersen, volumes, grafieken, scores en transacties zijn gesimuleerde voorbeelddata. Er worden geen echte aankopen, verkopen of wallettransacties uitgevoerd.</p>
   <p style="line-height:1.7;color:#c5cada">Het +90%-scenario in de koop-simulator is alleen een hypothetische rekensom en geen voorspelling, rendement of garantie. Echte crypto-investeringen brengen risico op verlies mee.</p>
  </section>
@@ -55,9 +55,27 @@ const coins=[
 {name:'Popcat',ticker:'POPCAT',price:'$0.42',change:12.6,cap:'$410M',volume:'$31M',score:85,icon:'🐱',trending:true}
 ];
 let filter='all';
-function draw(){const q=document.querySelector('#search').value.toLowerCase();const list=coins.filter(c=>(filter==='all'||(filter==='trending'?c.trending:c.change>0))&&(c.name.toLowerCase().includes(q)||c.ticker.toLowerCase().includes(q)));document.querySelector('#rows').innerHTML=list.map((c,i)=>'<tr><td><div class="coin"><span class="coinicon">'+c.icon+'</span><div><div class="coinname">'+c.name+'</div><div class="ticker">'+c.ticker+'</div></div></div></td><td>'+c.price+'</td><td class="'+(c.change>=0?'positive':'negative')+'">'+(c.change>0?'+':'')+c.change.toFixed(1)+'%</td><td>'+c.cap+'</td><td>'+c.volume+'</td><td class="score">'+c.score+'/100</td></tr>').join('')||'<tr><td colspan="6" style="text-align:center;color:#8d97ad">No coins found.</td></tr>'}
+function draw(){
+ const q=document.querySelector('#search').value.toLowerCase();
+ const list=coins.filter(c=>(filter==='all'||(filter==='trending'?c.trending:c.change>0))&&(c.name.toLowerCase().includes(q)||c.ticker.toLowerCase().includes(q)));
+ document.querySelector('#rows').innerHTML=list.map(c=>'<tr><td><div class="coin"><span class="coinicon">'+c.icon+'</span><div><div class="coinname">'+c.name+'</div><div class="ticker">'+c.ticker+'</div></div></div></td><td>'+c.price+'</td><td class="'+(c.change>=0?'positive':'negative')+'">'+(c.change>0?'+':'')+c.change.toFixed(1)+'%</td><td>'+c.cap+'</td><td>'+c.volume+'</td><td class="score">'+c.score+'/100</td></tr>').join('')||'<tr><td colspan="6" style="text-align:center;color:#8d97ad">No coins found.</td></tr>';
+}
 const tradeModal=document.querySelector('#tradeModal'),helpModal=document.querySelector('#helpModal'),amount=document.querySelector('#buyAmount');
-function updateScenario(){const n=Math.max(0,Number(amount.value)||0);document.querySelector('#scenarioValue').textContent='document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;draw()}));draw();
+function updateScenario(){
+ const n=Math.max(0,Number(amount.value)||0);
+ document.querySelector('#scenarioValue').textContent='$'+(n*1.9).toFixed(2)+' totaal';
+ document.querySelector('#scenarioProfit').textContent='+ $'+(n*.9).toFixed(2)+' scenario-opbrengst';
+}
+document.querySelector('#buyD13').addEventListener('click',()=>{tradeModal.style.display='flex';updateScenario()});
+document.querySelector('#closeModal').addEventListener('click',()=>tradeModal.style.display='none');
+amount.addEventListener('input',updateScenario);
+document.querySelector('#simulateBuy').addEventListener('click',()=>{updateScenario();document.querySelector('#tradeResult').textContent='Simulatie uitgevoerd — geen echte aankoop of betaling.'});
+document.querySelector('#helpLink').addEventListener('click',e=>{e.preventDefault();helpModal.style.display='flex'});
+document.querySelector('#footerHelp').addEventListener('click',e=>{e.preventDefault();helpModal.style.display='flex'});
+document.querySelector('#closeHelp').addEventListener('click',()=>helpModal.style.display='none');
+document.querySelector('#search').addEventListener('input',draw);
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;draw()}));
+draw();
 </script>
 </body></html>+(n*1.9).toFixed(2)+' totaal';document.querySelector('#scenarioProfit').textContent='+ document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;draw()}));draw();
 </script>
