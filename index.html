@@ -42,7 +42,7 @@
 <header class="topbar"><div class="shell topinner">
 <a class="brand" href="#top"><span class="brandmark">M</span><span>MOONBOARD</span></a>
 <nav class="nav"><a class="active" href="#markets">Markets</a><a href="#watchlist">Watchlist</a><a href="#insights">Market insights</a></nav>
-<div class="rightnav"><div class="connection"><i class="led" id="statusLed"></i><span id="statusText">LOADING DATA</span></div><button class="iconbtn" id="refreshBtn" aria-label="Refresh market data" title="Refresh market data">↻</button><button class="iconbtn" id="languageBtn" type="button" aria-label="Language: English" title="Language: English">EN</button></div>
+<div class="rightnav"><div class="connection"><i class="led" id="statusLed"></i><span id="statusText">LOADING DATA</span></div><button class="iconbtn" id="refreshBtn" aria-label="Refresh market data" title="Refresh market data">↻</button><button class="iconbtn" id="languageBtn" type="button" aria-label="Set language to English" title="Set language to English">ENGLISH</button></div>
 </div></header>
 <main class="shell" id="top">
 <section class="hero">
@@ -78,7 +78,7 @@
 <p><b>Watchlist</b><br>Favorites worden alleen lokaal in je browser bewaard. Ze worden niet naar een account of server verstuurd.</p>
 <p><b>Risk</b><br>Digitale assets en memecoins zijn volatiel en kunnen hun volledige waarde verliezen. Marketgegevens zijn uitsluitend informatief en vormen geen financieel advies.</p>
 <p><b>D-13 one-time animation</b><br>The D-13 portfolio gain is a fictional visual animation shown only in this browser. No token is actually bought or sold, no wallet is connected, no blockchain transaction takes place, and the amount is not real profit or an actual portfolio balance. The animation can only be triggered once per browser.</p>
-<p><b>Data source and documentation</b><br><a href="https://docs.dexscreener.com/api/reference" target="_blank" rel="noopener">DexScreener API-documentatie ↗</a> · <a href="https://dexscreener.com" target="_blank" rel="noopener">DexScreener ↗</a></p>
+<p><b>Data source and documentation</b><br><a href="https://docs.dexscreener.com/api/reference" target="_blank" rel="noopener">DexScreener API documentation ↗</a> · <a href="https://dexscreener.com" target="_blank" rel="noopener">DexScreener ↗</a></p>
 </div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -111,7 +111,7 @@ try{
  for(const address of addresses){const p=pairForToken(allPairs,address);if(!p)continue;const item=normalize(p);if(item.address)unique.set(item.address.toLowerCase(),item)}
  markets=[...unique.values()];
  if(!markets.length)throw new Error('No tradable Solana pairs found in this data request');
- lastUpdated=new Date();setStatus('ok','LIVE DATA');$('feedLabel').textContent='BRON: DEXSCREENER';
+ lastUpdated=new Date();setStatus('ok','LIVE DATA');$('feedLabel').textContent='SOURCE: DEXSCREENER';
  renderAll();
 }catch(error){setStatus('bad','NO LIVE CONNECTION');if(!markets.length){$('marketRows').innerHTML='<tr><td class="empty" colspan="7">Market data is currently unavailable. Please try again later or use the refresh button.</td></tr>';$('resultCount').textContent='No current data';}else{notify('Refresh failed; the last retrieved data remains visible.')} }
 finally{$('refreshBtn').disabled=false}
@@ -136,8 +136,8 @@ const D13_GAIN=1313.13;
 let d13Done=false;
 try{d13Done=localStorage.getItem('moonboard-d13-event-v1')==='done'}catch(e){}
 function showD13Completed(){
- $('d13Balance').textContent='+D13_GAIN.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
- $('d13ResultAmount').textContent='+D13_GAIN.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ $('d13Balance').textContent='+'+D13_GAIN.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ $('d13ResultAmount').textContent='+'+D13_GAIN.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  $('d13ResultText').textContent='D-13 one-time event completed.';
  $('d13Result').classList.remove('hidden');
  $('d13Trigger').textContent='Purchased ✓';
@@ -158,11 +158,11 @@ function startD13(){
  $('d13Result').classList.remove('hidden');$('d13ResultText').textContent='D-13 purchase animation in progress…';
  const balance=$('d13Balance');balance.classList.add('d13pulse');
  const start=performance.now(),duration=2400;
- function tick(now){const progress=Math.min(1,(now-start)/duration);const eased=1-Math.pow(1-progress,3);const value=D13_GAIN*eased;balance.textContent='+value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});$('d13ResultAmount').textContent='+value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(progress<1){requestAnimationFrame(tick)}else{showD13Completed();balance.classList.remove('d13pulse');launchD13Confetti();notify('D-13 one-time purchase animation completed')}}
+ function tick(now){const progress=Math.min(1,(now-start)/duration);const eased=1-Math.pow(1-progress,3);const value=D13_GAIN*eased;balance.textContent='+'+value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});$('d13ResultAmount').textContent='+'+value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(progress<1){requestAnimationFrame(tick)}else{showD13Completed();balance.classList.remove('d13pulse');launchD13Confetti();notify('D-13 one-time purchase animation completed')}}
  requestAnimationFrame(tick);
 }
 $('d13Trigger').addEventListener('click',startD13);
-$('languageBtn').addEventListener('click',()=>{document.documentElement.lang='en';notify('Language set to English');$('languageBtn').textContent='EN ✓';});
+$('languageBtn').addEventListener('click',()=>{document.documentElement.lang='en';$('languageBtn').textContent='ENGLISH ✓';notify('English selected');});
 if(d13Done)showD13Completed();
 
 loadMarkets();refreshTimer=setInterval(loadMarkets,60000);
